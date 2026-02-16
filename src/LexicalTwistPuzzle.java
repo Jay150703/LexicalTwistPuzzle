@@ -24,7 +24,13 @@ public class LexicalTwistPuzzle {
                 .toString();
 
         if (reversed.equalsIgnoreCase(secondWord)) {
-            System.out.println("Second word is reverse of first word.");
+
+            String transformed = reversed
+                    .toLowerCase()
+                    .replaceAll("[aeiou]", "@");
+
+            System.out.println(transformed);
+
         } else {
             System.out.println("Words are not reverse of each other.");
         }
