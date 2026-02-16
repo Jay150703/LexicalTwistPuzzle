@@ -1,5 +1,3 @@
-package com.lexical;
-
 import java.util.Scanner;
 
 public class LexicalTwistPuzzle {
@@ -16,17 +14,20 @@ public class LexicalTwistPuzzle {
         System.out.print("Enter second word: ");
         String secondWord = scanner.nextLine();
 
-        if (firstWord.contains(" ")) {
-            System.out.println(firstWord + " is an invalid word");
+        if (firstWord.contains(" ") || secondWord.contains(" ")) {
+            System.out.println("Invalid word detected.");
             return;
         }
 
-        if (secondWord.contains(" ")) {
-            System.out.println(secondWord + " is an invalid word");
-            return;
-        }
+        String reversed = new StringBuilder(firstWord)
+                .reverse()
+                .toString();
 
-        System.out.println("Valid inputs received.");
+        if (reversed.equalsIgnoreCase(secondWord)) {
+            System.out.println("Second word is reverse of first word.");
+        } else {
+            System.out.println("Words are not reverse of each other.");
+        }
 
         scanner.close();
     }
