@@ -1,4 +1,6 @@
+import java.util.LinkedHashSet;
 import java.util.Scanner;
+import java.util.Set;
 
 public class LexicalTwistPuzzle {
 
@@ -40,15 +42,40 @@ public class LexicalTwistPuzzle {
             int consonants = 0;
 
             for (char c : combined.toCharArray()) {
-                if ("AEIOU".indexOf(c) != -1) {
-                    vowels++;
-                } else if (Character.isLetter(c)) {
-                    consonants++;
-                }
+                if ("AEIOU".indexOf(c) != -1) vowels++;
+                else if (Character.isLetter(c)) consonants++;
             }
 
-            System.out.println("Vowels: " + vowels);
-            System.out.println("Consonants: " + consonants);
+            Set<Character> unique = new LinkedHashSet<>();
+
+            for (char c : combined.toCharArray()) {
+                unique.add(c);
+            }
+
+            int printed = 0;
+
+            if (vowels > consonants) {
+
+                for (char c : unique) {
+                    if ("AEIOU".indexOf(c) != -1) {
+                        System.out.print(c + " ");
+                        if (++printed == 2) break;
+                    }
+                }
+
+            } else if (consonants > vowels) {
+
+                for (char c : unique) {
+                    if (Character.isLetter(c)
+                            && "AEIOU".indexOf(c) == -1) {
+                        System.out.print(c + " ");
+                        if (++printed == 2) break;
+                    }
+                }
+
+            } else {
+                System.out.println("Vowels and consonants are equal");
+            }
         }
 
         scanner.close();
