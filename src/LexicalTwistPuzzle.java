@@ -16,8 +16,17 @@ public class LexicalTwistPuzzle {
         System.out.print("Enter second word: ");
         String secondWord = scanner.nextLine();
 
-        System.out.println("First Word: " + firstWord);
-        System.out.println("Second Word: " + secondWord);
+        if (firstWord.contains(" ")) {
+            System.out.println(firstWord + " is an invalid word");
+            return;
+        }
+
+        if (secondWord.contains(" ")) {
+            System.out.println(secondWord + " is an invalid word");
+            return;
+        }
+
+        System.out.println("Valid inputs received.");
 
         scanner.close();
     }
